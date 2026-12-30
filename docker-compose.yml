@@ -1,0 +1,21 @@
+# Start everything:  docker compose up --build
+# Dashboard: http://localhost:5173    API: http://localhost:8000/docs
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      FRONTEND_URLS: http://localhost:5173
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
