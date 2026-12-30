@@ -1,0 +1,32 @@
+.demo { display: flex; gap: 8px; align-items: flex-start; }
+.demo svg { flex: none; margin-top: 4px; }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+.desk aside { display: grid; gap: 22px; }
+.totals { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-bottom: 16px; }
+.totals p { display: flex; align-items: center; gap: 8px; }
+.totals svg { color: var(--sign); }
+.totals strong, .figure { font-size: 1.6rem; line-height: 1; }
+.stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.station { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 16px; transition: box-shadow 0.2s, transform 0.2s; }
+.station:hover { box-shadow: var(--shadow-high); transform: translateY(-2px); }
+.station h3 { display: flex; align-items: center; gap: 6px; }
+.station h3 svg { color: var(--sign); }
+.docks { display: flex; gap: 4px; }
+.docks i { flex: 1; height: 26px; border-radius: 4px; border: 1.5px solid #b8c4cf; transition: background 0.3s; }
+.docks i.full { background: var(--blue); border-color: var(--blue); }
+.tracker { background: var(--sign); color: #fff; border-radius: 14px; box-shadow: var(--shadow-high); padding: 22px; display: grid; gap: 14px; }
+.tracker.idle { justify-items: center; text-align: center; padding: 34px 22px; }
+.timer { font-size: 3.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 0.95rem; }
+.steps li { border-top: 5px solid rgb(255 255 255 / 28%); padding-top: 6px; }
+.steps li.done { border-color: var(--orange); font-weight: 600; }
+.tracker label { color: #fff; }
+.actions { display: grid; gap: 10px; }
+.tracker button { background: #fff; color: var(--sign); }
+.tracker button:hover:not(:disabled) { background: var(--tint); }
+.tracker button.ghost { background: transparent; color: #fff; border: 1px solid #fff; }
+.tracker button.ghost:hover:not(:disabled) { background: var(--sign-dark); }
+.tracker :focus-visible { outline-color: #fff; }
+.problem { background: #fde5d8; color: #8f3408; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-weight: 500; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1100px) { .desk { grid-template-columns: minmax(0, 1fr); } .desk aside { order: -1; } }
