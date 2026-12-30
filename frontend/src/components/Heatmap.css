@@ -1,0 +1,9 @@
+.heat-scroll { overflow-x: auto; }
+.heat-grid { display: grid; grid-template-columns: 44px repeat(24, minmax(22px, 1fr)); gap: 2px; min-width: 620px; }
+.heat-cell { height: 32px; border-radius: 3px; }
+.heat-cell:hover { outline: 2px solid var(--ink); }
+.heat-hour { text-align: center; font-size: 0.8rem; color: var(--muted); }
+.heat-day { font-size: 0.9rem; color: var(--muted); align-self: center; }
+.heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 10px; }
+.heat-key { display: flex; align-items: center; gap: 2px; color: var(--muted); }
+.heat-key i { width: 22px; height: 12px; }
