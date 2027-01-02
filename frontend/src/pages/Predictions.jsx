@@ -124,8 +124,8 @@ function Simulator() {
             <YAxis {...axis} />
             <Tooltip {...tooltip} labelFormatter={clock} />
             <Legend itemSorter={null} formatter={legend} />
-            <Line name="Scenario A" dataKey="a" stroke={COLORS.blue} strokeWidth={2.5} dot={false} />
-            <Line name="Scenario B" dataKey="b" stroke={COLORS.orange} strokeWidth={2.5} dot={false} />
+            <Line name="Scenario A" dataKey="a" stroke={COLORS.berry} strokeWidth={3} dot={false} />
+            <Line name="Scenario B" dataKey="b" stroke={COLORS.matcha} strokeWidth={3} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       )}
@@ -161,8 +161,8 @@ function ModelQuality() {
                 <YAxis {...axis} />
                 <Tooltip {...tooltip} labelFormatter={clock} />
                 <Legend itemSorter={null} formatter={legend} />
-                <Line name="Actual average" dataKey="actual" stroke={COLORS.blue} strokeWidth={2.5} dot={false} />
-                <Line name="Predicted average" dataKey="predicted" stroke={COLORS.orange} strokeWidth={2.5} dot={false} />
+                <Line name="Actual average" dataKey="actual" stroke={COLORS.berry} strokeWidth={3} dot={false} />
+                <Line name="Predicted average" dataKey="predicted" stroke={COLORS.matcha} strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

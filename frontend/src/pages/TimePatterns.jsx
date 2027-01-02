@@ -30,8 +30,8 @@ export default function TimePatterns() {
                 <YAxis {...axis} />
                 <Tooltip {...tooltip} labelFormatter={clock} />
                 <Legend itemSorter={null} formatter={(name) => <span style={{ color: COLORS.ink }}>{name}</span>} />
-                <Line name="Working days" dataKey="working" stroke={COLORS.blue} strokeWidth={2.5} dot={false} />
-                <Line name="Weekends and holidays" dataKey="non_working" stroke={COLORS.orange} strokeWidth={2.5} dot={false} />
+                <Line name="Working days" dataKey="working" stroke={COLORS.berry} strokeWidth={3} dot={false} />
+                <Line name="Weekends and holidays" dataKey="non_working" stroke={COLORS.matcha} strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           )}
@@ -60,7 +60,7 @@ export default function TimePatterns() {
                 <XAxis dataKey="month" minTickGap={28} {...axis} />
                 <YAxis {...axis} />
                 <Tooltip {...tooltip} />
-                <Line name="Average per hour" dataKey="average" stroke={COLORS.blue} strokeWidth={2.5} dot={rows.length < 3} />
+                <Line name="Average per hour" dataKey="average" stroke={COLORS.berry} strokeWidth={3} dot={rows.length < 3} />
               </LineChart>
             </ResponsiveContainer>
           )}
@@ -80,8 +80,8 @@ export default function TimePatterns() {
                 <YAxis {...axis} />
                 <Tooltip {...tooltip} />
                 <Legend itemSorter={null} formatter={(name) => <span style={{ color: COLORS.ink }}>{name}</span>} />
-                <Bar name="Registered" dataKey="registered" stackId="riders" fill={COLORS.blue} stroke="#fff" />
-                <Bar name="Casual" dataKey="casual" stackId="riders" fill={COLORS.orange} stroke="#fff" radius={[4, 4, 0, 0]} />
+                <Bar name="Registered" dataKey="registered" stackId="riders" fill={COLORS.berry} stroke="#fff" />
+                <Bar name="Casual" dataKey="casual" stackId="riders" fill={COLORS.pink} stroke="#fff" radius={[12, 12, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
