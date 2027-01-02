@@ -3,7 +3,7 @@ import { clock } from './ChartCard.jsx'
 import './Heatmap.css'
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const SHADES = ['#e6f0fb', '#c3dbf6', '#94bff0', '#5f9fe8', '#257de0', '#1a5fae', '#0f3f78']
+const SHADES = ['#fdeef0', '#fbd3da', '#f3aab7', '#e27f92', '#cb5670', '#a8324a', '#7c1f34']
 
 /** Average rentals for every weekday and hour. Darker means more rentals. */
 export default function Heatmap({ rows }) {
