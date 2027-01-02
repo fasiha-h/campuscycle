@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useApi } from './api.js'
 import Badge from './components/Badge.jsx'
+import { BikeRoad, Bubbles } from './components/Scenery.jsx'
 import { FilterProvider } from './filters.jsx'
 
 // Every file in src/pages is added to the menu automatically. Each page exports
@@ -37,6 +38,7 @@ export default function App() {
 
   return (
     <FilterProvider>
+      <Bubbles />
       <div className="layout">
         <header className="sign">
           <div className="sign-inner">
@@ -65,7 +67,7 @@ export default function App() {
             </Routes>
           </main>
           <footer>
-            Capital Bikeshare data for Washington, D.C., 2011 to 2012, from Kaggle. A student project by Fasiha and Ayesha.
+            <BikeRoad />
           </footer>
         </div>
       </div>

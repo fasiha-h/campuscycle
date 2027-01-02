@@ -1,0 +1,17 @@
+.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.bubbles i { position: absolute; top: 100%; border-radius: 50%; opacity: 0.55; animation: float-up linear infinite; }
+.bubbles .pink { background: radial-gradient(circle at 32% 28%, #fff 0 12%, var(--pink) 42%); }
+.bubbles .matcha { background: radial-gradient(circle at 32% 28%, #fff 0 12%, var(--matcha-light) 42%); }
+@keyframes float-up { to { transform: translate(24px, calc(-100vh - 90px)); } }
+
+/* The container is as wide as the road, so the bicycle stays on it at any size. */
+.road { overflow: hidden; border-bottom: 3px dashed var(--line); height: 60px; container-type: inline-size; color: var(--berry); }
+.rider { width: 84px; padding-top: 7px; animation: ride 20s linear infinite; }
+.turning { animation: turn 1.3s linear infinite; }
+@keyframes ride { from { transform: translateX(-90px); } to { transform: translateX(100cqw); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbles { display: none; }
+  .rider { margin-left: 12%; }
+}
