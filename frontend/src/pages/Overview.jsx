@@ -9,10 +9,10 @@ import './Overview.css'
 export const page = { path: '/', label: 'Overview', icon: LayoutDashboard, order: 1 }
 
 const FINDINGS = [
-  [Route, 'Working days follow the commute', 'Rentals peak at 08:00 and again at 17:00 to 18:00.'],
-  [Sun, 'Days off follow the afternoon', 'Demand builds slowly and is highest from about 12:00 to 16:00.'],
-  [CloudRain, 'Rain keeps people away', 'Light rain or snow has 42% fewer rentals per hour than clear weather.'],
-  [TrendingUp, 'The service grew quickly', 'Average hourly rentals rose by about 65% from 2011 to 2012.'],
+  [Route, 'Office days', 'Rentals peak at 08:00 and again at 17:00 to 18:00.'],
+  [Sun, 'Days off', 'Demand builds slowly and is highest from about 12:00 to 16:00.'],
+  [CloudRain, 'Rainy days', 'Light rain or snow has 42% fewer rentals per hour than clear weather.'],
+  [TrendingUp, 'Growing up', 'Average hourly rentals rose by about 65% from 2011 to 2012.'],
 ]
 const DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }
 const longDate = (text) => new Date(`${text}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -27,11 +27,11 @@ function SummaryCards({ data }) {
   ]
   return (
     <>
-      <dl className="cards">
+      <dl className="stickies">
         {cards.map(([Icon, name, value, detail]) => (
-          <div key={name} className="card">
+          <div key={name} className="sticky">
             <dt><Icon size={20} aria-hidden="true" />{name}</dt>
-            <dd className="card-value">{value}</dd>
+            <dd className="sticky-value">{value}</dd>
             <dd>{detail}</dd>
           </div>
         ))}
@@ -51,29 +51,30 @@ export default function Overview() {
 
   return (
     <>
-      <section className="hero">
-        <div>
-          <h1>When does the city ride?</h1>
-          <p>Each spoke is one hour of the day. The longer the spoke, the more bicycles people rent.</p>
-          <p>Point at a spoke to read its value, or use the filters to compare seasons, weather and day types.</p>
-        </div>
-        {hours.error ? <p>{hours.error}</p> : (
-          <Status request={hours} height={400}>{(rows) => <DemandWheel hours={rows} />}</Status>
-        )}
-      </section>
-      <section className="panel"><FilterBar /></section>
+      <div className="intro">
+        <h1>When does the city ride?</h1>
+        <p>Our little bike diary, Washington, D.C. 2011 to 2012</p>
+      </div>
       <Status request={kpis} height={190}>{(data) => <SummaryCards data={data} />}</Status>
-      <section className="panel">
-        <h2>What we found in the full dataset</h2>
-        <ul className="findings">
-          {FINDINGS.map(([Icon, title, text]) => (
-            <li key={title}>
-              <Icon size={26} aria-hidden="true" />
-              <div><h3>{title}</h3><p>{text}</p></div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <section className="panel"><FilterBar /></section>
+      <div className="diary">
+        <section className="panel">
+          <h2>A day on the wheel</h2>
+          <p>Each spoke is one hour. A longer spoke means more rentals. Point at a spoke to read it.</p>
+          <Status request={hours} height={400}>{(rows) => <DemandWheel hours={rows} />}</Status>
+        </section>
+        <section className="panel">
+          <h2>What we found in the full dataset</h2>
+          <ul className="findings">
+            {FINDINGS.map(([Icon, title, text]) => (
+              <li key={title}>
+                <Icon size={26} aria-hidden="true" />
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
   )
 }
