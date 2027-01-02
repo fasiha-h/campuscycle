@@ -3,7 +3,7 @@ import { Bar, BarChart, CartesianGrid, LabelList, ReferenceLine, ResponsiveConta
 import ChartCard, { COLORS, axis, grid, tooltip } from '../components/ChartCard.jsx'
 import { FilterBar } from '../filters.jsx'
 
-export const page = { path: '/weather', label: 'Weather impact', icon: CloudSun, order: 5 }
+export const page = { path: '/weather', label: 'Weather', icon: CloudSun, order: 5 }
 
 const FEATURE_NAMES = { temp: 'Temperature', atemp: 'Feels like', humidity: 'Humidity', windspeed: 'Wind speed' }
 
@@ -13,10 +13,10 @@ function AverageBars({ rows, field }) {
     <ResponsiveContainer width="100%" height={280}>
       <BarChart data={rows} margin={{ top: 22, right: 12, left: -8 }} barCategoryGap="22%">
         <CartesianGrid {...grid} />
-        <XAxis dataKey={field} {...axis} />
+        <XAxis dataKey={field} interval={rows.length <= 4 ? 0 : 'preserveEnd'} tickFormatter={(name) => name.replace(' or snow', '')} {...axis} />
         <YAxis {...axis} />
         <Tooltip {...tooltip} />
-        <Bar name="Average rentals per hour" dataKey="average" fill={COLORS.blue} radius={[4, 4, 0, 0]} maxBarSize={64}>
+        <Bar name="Average rentals per hour" dataKey="average" fill={COLORS.berry} radius={[12, 12, 0, 0]} maxBarSize={64}>
           {rows.length <= 4 && <LabelList dataKey="average" position="top" fill={COLORS.ink} formatter={Math.round} />}
         </Bar>
       </BarChart>
@@ -35,7 +35,7 @@ export default function WeatherImpact() {
       </div>
       <section className="panel"><FilterBar /></section>
       <div className="grid">
-        <ChartCard title="Clear hours are the busiest" note="Heavy rain or snow has only one hour in the data, so its bar tells us nothing reliable." path="/weather/conditions" columns={columnsFor('condition', 'Weather')}>
+        <ChartCard title="Clear hours are the busiest" note="The rain bars include snow. Heavy rain or snow has only one hour in the data, so its bar tells us nothing reliable." path="/weather/conditions" columns={columnsFor('condition', 'Weather')}>
           {(rows) => <AverageBars rows={rows} field="condition" />}
         </ChartCard>
         <ChartCard title="Demand is lowest from January to March" note="The dataset calls these months spring. Fall means July to September." path="/weather/seasons" columns={columnsFor('season', 'Season')}>
@@ -57,8 +57,8 @@ export default function WeatherImpact() {
                 <XAxis type="number" domain={[-1, 1]} ticks={[-1, -0.5, 0, 0.5, 1]} {...axis} />
                 <YAxis type="category" dataKey="feature" width={92} {...axis} axisLine={false} />
                 <Tooltip {...tooltip} />
-                <ReferenceLine x={0} stroke={COLORS.muted} />
-                <Bar name="Correlation" dataKey="correlation" fill={COLORS.blue}>
+                <ReferenceLine x={0} stroke={COLORS.line} />
+                <Bar name="Correlation" dataKey="correlation" fill={COLORS.berry}>
                   <LabelList dataKey="correlation" position="right" fill={COLORS.ink} />
                 </Bar>
               </BarChart>

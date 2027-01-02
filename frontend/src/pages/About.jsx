@@ -1,4 +1,5 @@
 import { Info } from 'lucide-react'
+import './About.css'
 export const page = { path: '/about', label: 'About', icon: Info, order: 8 }
 
 const STEPS = [
@@ -25,17 +26,15 @@ export default function About() {
       </div>
       <section className="panel">
         <h2>From raw data to answers</h2>
-        <table>
-          <tbody>
-            {STEPS.map(([name, text]) => (
-              <tr key={name}><th scope="row">{name}</th><td style={{ whiteSpace: 'normal' }}>{text}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        <dl className="notes">
+          {STEPS.map(([name, text]) => (
+            <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+          ))}
+        </dl>
       </section>
       <section className="panel">
         <h2>Limitations</h2>
-        <ul style={{ margin: 0, paddingLeft: 20 }}>{LIMITS.map((text) => <li key={text}>{text}</li>)}</ul>
+        <ul className="limits">{LIMITS.map((text) => <li key={text}>{text}</li>)}</ul>
       </section>
       <section className="panel">
         <h2>Source and team</h2>
