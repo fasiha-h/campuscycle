@@ -2,13 +2,13 @@ import { useApi } from '../api.js'
 import { useFilters } from '../filters.jsx'
 import Status from './Status.jsx'
 
-export const COLORS = { blue: '#257de0', orange: '#f47230', grid: '#dde4ea', ink: '#13263a', muted: '#566575' }
-export const axis = { tickLine: false, axisLine: { stroke: '#b8c4cf' }, tick: { fill: COLORS.muted, fontSize: 13 } }
-export const grid = { stroke: COLORS.grid, vertical: false }
+export const COLORS = { berry: '#a8324a', matcha: '#7a9c3f', pink: '#f4a3b1', grid: '#e4edca', ink: '#3f4f2a', line: '#7f9456' }
+export const axis = { tickLine: false, axisLine: { stroke: COLORS.line }, tick: { fill: COLORS.ink, fontSize: 13 } }
+export const grid = { stroke: COLORS.grid, strokeDasharray: '4 5', vertical: false }
 export const tooltip = {
-  contentStyle: { border: '1px solid #b8c4cf', borderRadius: 6, color: COLORS.ink, fontSize: 14 },
+  contentStyle: { border: `2px dashed ${COLORS.line}`, borderRadius: 16, background: '#fffdf6', color: COLORS.ink, fontSize: 14, fontWeight: 500 },
   itemStyle: { color: COLORS.ink },
-  cursor: { fill: '#eaf1f8', stroke: '#b8c4cf' },
+  cursor: { fill: '#ffeef0', stroke: COLORS.line },
 }
 export const clock = (hour) => `${String(hour).padStart(2, '0')}:00`
 
